@@ -1,0 +1,3 @@
+routed.v c9b31c73333c51724be7d1ebdb6942d76e5d60e9ee92aae76e58559df3333030 31260 wire declarations
+routed.v 3f351bc3ff5b2d669185b912353cfa400f7c490c42f9826a939f158d433d4582 31260 wire declarations
+PASS identical ports, cell instances and connections. Only wire declaration order changed.

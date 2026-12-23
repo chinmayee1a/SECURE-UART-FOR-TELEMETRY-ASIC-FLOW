@@ -1,0 +1,12 @@
+build/
+artifacts/*
+!artifacts/layout.png
+!artifacts/*.gz
+!artifacts/*.zip
+!artifacts/SHA256SUMS
+*.vcd
+*.fst
+*.vvp
+*.pyc
+__pycache__/
+.venv/

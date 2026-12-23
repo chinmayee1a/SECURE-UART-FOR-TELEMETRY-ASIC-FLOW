@@ -1,0 +1,6 @@
+PASS sensor=2 sequence=103 time_ms=11300 temperature=-40.00 C status=0x0001
+PASS sensor=15 sequence=104 time_ms=11400 temperature=125.00 C status=0x0003
+PASS wrong host key rejected
+PASS rejected frame Invalid packet length or marker
+PASS rejected frame CRC mismatch
+HOST DEMO PASS

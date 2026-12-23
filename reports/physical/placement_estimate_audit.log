@@ -1,0 +1,13 @@
+OpenROAD e1af4a192d 
+Features included (+) or not (-): -GPU -GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+worst slack max 7.3797
+worst slack min 0.0545
+tns max 0.0000
+tns min 0.0000
+Clocked registers 1884
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0040] All shapes on net VSS are connected.
+AUDIT COMPLETE

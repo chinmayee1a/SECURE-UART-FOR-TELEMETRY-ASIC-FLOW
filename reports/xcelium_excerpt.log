@@ -1,0 +1,25 @@
+PASS sample 1 temp=2530 valid=1 crc_error=0 auth_checked=1 auth_error=0 duration=6861195 ns
+PASS sample 2 temp=-525 valid=1 crc_error=0 auth_checked=1 auth_error=0 duration=6861195 ns
+PASS sample 3 temp=2000 valid=0 crc_error=1 auth_checked=0 auth_error=0 duration=6861195 ns
+PASS sample 4 temp=2410 valid=1 crc_error=0 auth_checked=1 auth_error=0 duration=6861195 ns
+PASS sample 5 temp=2100 valid=0 crc_error=0 auth_checked=1 auth_error=1 duration=6861195 ns
+PASS sample 6 temp=0 valid=1 crc_error=0 auth_checked=1 auth_error=0 duration=6861195 ns
+PASS sample 7 temp=-4000 valid=0 crc_error=1 auth_checked=0 auth_error=0 duration=6861195 ns
+PASS sample 8 temp=0 valid=0 crc_error=1 auth_checked=0 auth_error=0 duration=6861195 ns
+PASS sample 9 temp=-1 valid=0 crc_error=0 auth_checked=1 auth_error=1 duration=6861195 ns
+PASS sample 10 temp=0 valid=0 crc_error=0 auth_checked=1 auth_error=1 duration=6861195 ns
+PASS sample 11 temp=-2359 valid=0 crc_error=0 auth_checked=1 auth_error=1 duration=6861195 ns
+PASS sample 12 temp=5152 valid=0 crc_error=0 auth_checked=1 auth_error=1 duration=6861195 ns
+PASS sample 13 temp=9015 valid=0 crc_error=1 auth_checked=0 auth_error=0 duration=6861195 ns
+PASS sample 14 temp=3486 valid=0 crc_error=0 auth_checked=1 auth_error=1 duration=6861195 ns
+PASS sample 15 temp=12436 valid=1 crc_error=0 auth_checked=1 auth_error=0 duration=6861195 ns
+PASS sample 16 temp=9069 valid=0 crc_error=0 auth_checked=1 auth_error=1 duration=6861195 ns
+PASS sample 17 temp=11305 valid=0 crc_error=0 auth_checked=1 auth_error=1 duration=6861195 ns
+PASS sample 18 temp=11729 valid=0 crc_error=0 auth_checked=1 auth_error=1 duration=6861195 ns
+PASS sample 19 temp=4082 valid=1 crc_error=0 auth_checked=1 auth_error=0 duration=6861195 ns
+PASS sample 20 temp=12500 valid=1 crc_error=0 auth_checked=1 auth_error=0 duration=6861195 ns
+Coverage sign=0 (0 negative, 1 zero, 2 positive) delivered=1 crc=1 auth=2
+Coverage sign=1 (0 negative, 1 zero, 2 positive) delivered=1 crc=1 auth=1
+Coverage sign=2 (0 negative, 1 zero, 2 positive) delivered=5 crc=2 auth=6
+Host delivered=7 CRC rejected=4 authentication rejected=9
+ASIC TELEMETRY DV PASS: 20 packets, 1580 bytes, 9/9 sign x outcome bins

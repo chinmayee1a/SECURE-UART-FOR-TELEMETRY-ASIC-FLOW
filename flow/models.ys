@@ -1,0 +1,2 @@
+read_liberty -ignore_miss_func -ignore_miss_dir NangateOpenCellLibrary_typical.lib
+write_verilog -noattr cells.v

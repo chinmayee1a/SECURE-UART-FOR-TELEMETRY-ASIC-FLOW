@@ -1,0 +1,20 @@
+OpenROAD e1af4a192d 
+Features included (+) or not (-): -GPU -GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 3 thread(s).
+[INFO ODB-0227] LEF file: pdk/NangateOpenCellLibrary.tech.lef, created 22 layers, 27 vias
+[INFO ODB-0227] LEF file: pdk/NangateOpenCellLibrary.macro.mod.lef, created 135 library cells
+[INFO ODB-0127] Reading DEF file: physical/patched.def
+[INFO ODB-0128] Design: secure_uart_telemetry_tx
+[INFO ODB-0130]     Created 360 pins.
+[INFO ODB-0131]     Created 31551 components and 158060 component-terminals.
+[INFO ODB-0132]     Created 2 special nets and 63102 connections.
+[INFO ODB-0133]     Created 33568 nets and 94736 connections.
+[INFO ODB-0134] Finished DEF file: physical/patched.def
+[INFO GRT-0240] Net clk detailed route wire length: 158.59um
+	Layer metal3:  0.10um
+	Layer metal4: 21.28um
+	Layer metal5: 71.69um
+	Layer metal6: 65.52um
+CLOCK ECO COMPLETE

@@ -1,0 +1,7 @@
+Reading physical/telemetry.gds ..
+   31.7s FEOL checks
+  606.2s BEOL checks
+ 1023.1s Off-grid checks
+ 1023.1s ANTENNA checks
+ 1083.7s Writing report database: physical/klayout.lyrdb ..
+ 1083.9s Total violations: 0

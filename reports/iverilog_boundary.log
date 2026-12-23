@@ -1,0 +1,6 @@
+PASS reset during encryption
+PASS reset during UART start bit
+PASS frame 1 matched all 79 bytes
+PASS frame 2 matched all 79 bytes
+BOUNDARY PASS accepted=4 aborted=2 completed=2 stalled_cycles=686119 bytes=158
+dv/tb_boundary.sv:142: $finish called at 13729140000 (1ps)

@@ -1,0 +1,6 @@
+verilator==5.54.0
+z3-solver==5.5.0.0
+yowasp-yosys==0.72.0.0.post1310
+lln-openroad==26.4.post5
+klayout==0.30.14
+cryptography==50.0.0

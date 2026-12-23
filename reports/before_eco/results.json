@@ -1,0 +1,54 @@
+{
+  "slack": {
+    "prelayout": {
+      "setup_ns": 1.5779,
+      "hold_ns": 0.005
+    },
+    "placed": {
+      "setup_ns": 7.5772,
+      "hold_ns": -0.1729
+    },
+    "cts": {
+      "setup_ns": 7.5772,
+      "hold_ns": -0.1966
+    },
+    "repaired": {
+      "setup_ns": 7.3797,
+      "hold_ns": 0.0545
+    },
+    "global": {
+      "setup_ns": 7.3718,
+      "hold_ns": 0.0558
+    },
+    "extracted": {
+      "setup_ns": 7.3698,
+      "hold_ns": 0.0541
+    },
+    "reload": {
+      "setup_ns": 7.3698,
+      "hold_ns": 0.0541
+    }
+  },
+  "tests": {
+    "annotation": true,
+    "ports": true,
+    "gates": true,
+    "routed": true,
+    "host": true,
+    "capture": true,
+    "regression": true,
+    "coverage": true,
+    "integrity": true,
+    "routing": true,
+    "klayout": false,
+    "power_rails": true,
+    "register_paths": true,
+    "stream": true,
+    "timing_agreement": true,
+    "limits": true,
+    "setup_review": true,
+    "timing": true
+  },
+  "klayout_items": 1,
+  "router_violations": 0
+}

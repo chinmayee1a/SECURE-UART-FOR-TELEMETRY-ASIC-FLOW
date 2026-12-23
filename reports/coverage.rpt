@@ -1,0 +1,27 @@
+Verilator RTL line instrumentation points, 20-packet run
+aes128_encrypt              293/295
+aes_gcm_128_ext              35/36
+ghash                        17/17
+secure_uart_telemetry_tx     41/43
+uart_tx                      20/21
+Total 406/412 (98.54%)
+Counts include cases, ifs and implicit branches that may share source lines.
+No waivers. This metric excludes the testbench and library sources.
+
+Zero-hit points
+line 114 case   default: sbox=8'h00;
+line 286 case   default: phase <= IDLE;
+line 559 case   default: state <= S_IDLE;
+line 779 else   TX_REQUEST: if (!tx_busy) begin
+line 794 case   default: state <= IDLE;
+line 649 case   default: state <= IDLE;
+
+Cover-property hits in clock samples
+c_accept                 20
+c_busy                   13722380
+c_done_idle              20
+c_done_pulse             20
+c_done_requested         20
+c_valid_result           4000
+Witness counts establish exercise. They do not constitute formal proof.
+All six assertion witnesses hit. No assertion failures reported.

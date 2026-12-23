@@ -1,0 +1,55 @@
+Removing global temp directory.
+Removed 4 unused cells and 7073 unused wires.
+
+6. Printing statistics.
+
+=== secure_uart_telemetry_tx ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+    18006        - wires
+    20691        - wire bits
+       53        - public wires
+     2552        - public wire bits
+       13        - ports
+      358        - port bits
+    18062 2.74E+04 cells
+      201  213.864   AND2_X1
+       56    74.48   AND3_X1
+       18   28.728   AND4_X1
+      459   610.47   AOI211_X1
+     1726 1.84E+03   AOI21_X1
+      180   287.28   AOI221_X1
+      156  331.968   AOI222_X1
+      306   406.98   AOI22_X1
+     1884 8.52E+03   DFF_X1
+      569  302.708   INV_X1
+     1314 2.45E+03   MUX2_X1
+     3079 2.46E+03   NAND2_X1
+      601  639.464   NAND3_X1
+       90    119.7   NAND4_X1
+     1568 1.25E+03   NOR2_X1
+      530   563.92   NOR3_X1
+      113   150.29   NOR4_X1
+      699   929.67   OAI211_X1
+     1725   1835.4   OAI21_X1
+      287  458.052   OAI221_X1
+        5    10.64   OAI222_X1
+      211   280.63   OAI22_X1
+      150    279.3   OAI33_X1
+      143  152.152   OR2_X1
+       48    63.84   OR3_X1
+       21   33.516   OR4_X1
+     1179 1.88E+03   XNOR2_X1
+      744 1.19E+03   XOR2_X1
+
+   Chip area for module '\secure_uart_telemetry_tx': 27353.046000
+     of which used for sequential elements: 8519.448000 (31.15%)
+
+7. Executing Verilog backend.
+Dumping module `\secure_uart_telemetry_tx'.
+
+End of script. Logfile hash: ba759e3978, time: 81.13s, user: 81.14s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 44% 1x abc (35 sec), 11% 45x opt_expr (9 sec), ...

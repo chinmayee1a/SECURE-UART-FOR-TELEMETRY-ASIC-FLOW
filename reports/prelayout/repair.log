@@ -1,0 +1,9 @@
+Iteration 0 endpoints 1826 worst -0.159
+Iteration 1 endpoints 1762 worst -0.1347
+Iteration 2 endpoints 1706 worst -0.111
+Iteration 3 endpoints 1561 worst -0.0873
+Iteration 4 endpoints 1284 worst -0.0636
+Iteration 5 endpoints 13 worst -0.0399
+Iteration 6 endpoints 2 worst -0.0163
+Hold repair converged. Inserted 8154 buffers.
+Connectivity preserved through 8154 non-inverting buffers.

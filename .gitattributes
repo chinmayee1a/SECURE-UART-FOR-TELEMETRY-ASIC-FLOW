@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.gz binary
+*.zip binary
+*.dat -text
+*.ipynb linguist-documentation
+reports/** linguist-generated
+artifacts/** linguist-generated
+final_sta/** linguist-generated

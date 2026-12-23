@@ -1,0 +1,5 @@
+Revised clock input geometry, using the original marker gate area 0.04125 um^2
+Original M5  area  19.2388 um^2  area ratio 466.3952  deck limit 300
+Revised M5   area  10.1248 um^2  area ratio 245.4497  deck limit 300
+Revised M6   area   9.2316 um^2  area ratio 223.7964  deck limit 300
+Six added via5 cuts are enclosed by both metals. The three M6 segments do not touch prior M6 geometry.

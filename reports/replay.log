@@ -1,0 +1,22 @@
+Packet 01  sensor 01  delivered +25.30 C, status=0x0001
+Packet 02  sensor 01  delivered -5.25 C, status=0x0001
+Packet 03  sensor 01  CRC rejection
+Packet 04  sensor 01  delivered +24.10 C, status=0x0001
+Packet 05  sensor 01  AUTH rejection
+Packet 06  sensor 01  delivered +0.00 C, status=0x0001
+Packet 07  sensor 01  CRC rejection
+Packet 08  sensor 01  CRC rejection
+Packet 09  sensor 01  AUTH rejection
+Packet 10  sensor 01  AUTH rejection
+Packet 11  sensor 02  AUTH rejection
+Packet 12  sensor 09  delivered +116.69 C, status=0x0002
+Packet 13  sensor 11  delivered +27.18 C, status=0x0002
+Packet 14  sensor 10  delivered +91.77 C, status=0x0003
+Packet 15  sensor 08  CRC rejection
+Packet 16  sensor 11  AUTH rejection
+Packet 17  sensor 08  AUTH rejection
+Packet 18  sensor 08  AUTH rejection
+Packet 19  sensor 09  AUTH rejection
+Packet 20  sensor 01  delivered +125.00 C, status=0x0001
+Host outcomes {'delivered': 8, 'crc': 4, 'auth': 8}
+WIRE REPLAY PASS 20 authenticated raw packets, 1580 bytes, 20 expected host decisions, 9/9 bins

@@ -1,0 +1,241 @@
+Startpoint: reset (input port clocked by core_clk)
+Endpoint: sample_ready (output port clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.0000    0.0000   clock network delay (propagated)
+   1.0000    1.0000 v input external delay
+   0.0000    1.0000 v reset (in)
+   0.0642    1.0642 v hold12650/Z (CLKBUF_X1)
+   0.0402    1.1044 v hold9016/Z (CLKBUF_X1)
+   0.1070    1.2114 v hold455/Z (CLKBUF_X1)
+   0.0744    1.2858 v fanout451/Z (BUF_X2)
+   0.0830    1.3688 ^ _25655_/ZN (NOR3_X4)
+   0.0535    1.4223 ^ wire153/Z (BUF_X4)
+   0.0059    1.4282 ^ sample_ready (out)
+             1.4282   data arrival time
+
+  10.0000   10.0000   clock core_clk (rise edge)
+   0.0000   10.0000   clock network delay (propagated)
+  -0.2000    9.8000   clock uncertainty
+   0.0000    9.8000   clock reconvergence pessimism
+  -1.0000    8.8000   output external delay
+             8.8000   data required time
+-------------------------------------------------------------
+             8.8000   data required time
+            -1.4282   data arrival time
+-------------------------------------------------------------
+             7.3718   slack (MET)
+
+
+Startpoint: reset (input port clocked by core_clk)
+Endpoint: _35555_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.0000    0.0000   clock network delay (propagated)
+   1.0000    1.0000 v input external delay
+   0.0000    1.0000 v reset (in)
+   0.0642    1.0642 v hold12650/Z (CLKBUF_X1)
+   0.0402    1.1044 v hold9016/Z (CLKBUF_X1)
+   0.1070    1.2114 v hold455/Z (CLKBUF_X1)
+   0.0744    1.2858 v fanout451/Z (BUF_X2)
+   0.0830    1.3688 ^ _25655_/ZN (NOR3_X4)
+   0.0535    1.4223 ^ wire153/Z (BUF_X4)
+   0.1046    1.5269 ^ _25666_/ZN (AND2_X1)
+   0.1380    1.6649 ^ fanout77/Z (BUF_X2)
+   0.1288    1.7937 ^ fanout73/Z (BUF_X1)
+   0.0530    1.8467 ^ max_cap74/Z (BUF_X4)
+   0.0520    1.8987 ^ fanout71/Z (BUF_X2)
+   0.0728    1.9715 ^ max_cap72/Z (BUF_X4)
+   0.0765    2.0480 v _19163_/Z (MUX2_X1)
+   0.0287    2.0767 v hold11466/Z (CLKBUF_X1)
+   0.0279    2.1046 v hold5497/Z (CLKBUF_X1)
+   0.0297    2.1343 v hold11467/Z (CLKBUF_X1)
+   0.0297    2.1640 v hold623/Z (CLKBUF_X1)
+   0.0274    2.1914 v hold11468/Z (CLKBUF_X1)
+   0.0309    2.2223 v hold5498/Z (CLKBUF_X1)
+   0.0001    2.2224 v _35555_/D (DFF_X1)
+             2.2224   data arrival time
+
+  10.0000   10.0000   clock core_clk (rise edge)
+   0.0000   10.0000   clock source latency
+   0.0000   10.0000 ^ clk (in)
+   0.0685   10.0685 ^ clkbuf_0_clk/Z (CLKBUF_X3)
+   0.0587   10.1272 ^ clkbuf_3_1_0_clk/Z (CLKBUF_X3)
+   0.0570   10.1843 ^ clkbuf_5_5__f_clk/Z (CLKBUF_X3)
+   0.0440   10.2282 ^ clkbuf_leaf_249_clk/Z (CLKBUF_X3)
+   0.0006   10.2289 ^ _35555_/CK (DFF_X1)
+  -0.2000   10.0289   clock uncertainty
+   0.0000   10.0289   clock reconvergence pessimism
+  -0.0362    9.9926   library setup time
+             9.9926   data required time
+-------------------------------------------------------------
+             9.9926   data required time
+            -2.2224   data arrival time
+-------------------------------------------------------------
+             7.7702   slack (MET)
+
+
+Startpoint: reset (input port clocked by core_clk)
+Endpoint: _35479_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.0000    0.0000   clock network delay (propagated)
+   1.0000    1.0000 v input external delay
+   0.0000    1.0000 v reset (in)
+   0.0642    1.0642 v hold12650/Z (CLKBUF_X1)
+   0.0402    1.1044 v hold9016/Z (CLKBUF_X1)
+   0.1070    1.2114 v hold455/Z (CLKBUF_X1)
+   0.0744    1.2858 v fanout451/Z (BUF_X2)
+   0.0830    1.3688 ^ _25655_/ZN (NOR3_X4)
+   0.0535    1.4223 ^ wire153/Z (BUF_X4)
+   0.1046    1.5269 ^ _25666_/ZN (AND2_X1)
+   0.1380    1.6649 ^ fanout77/Z (BUF_X2)
+   0.1288    1.7937 ^ fanout73/Z (BUF_X1)
+   0.0530    1.8467 ^ max_cap74/Z (BUF_X4)
+   0.0520    1.8987 ^ fanout71/Z (BUF_X2)
+   0.0728    1.9715 ^ max_cap72/Z (BUF_X4)
+   0.0813    2.0528 v _19081_/Z (MUX2_X1)
+   0.0279    2.0807 v hold11823/Z (CLKBUF_X1)
+   0.0271    2.1078 v hold5689/Z (CLKBUF_X1)
+   0.0280    2.1358 v hold11824/Z (CLKBUF_X1)
+   0.0283    2.1641 v hold587/Z (CLKBUF_X1)
+   0.0283    2.1924 v hold11825/Z (CLKBUF_X1)
+   0.0291    2.2215 v hold5690/Z (CLKBUF_X1)
+   0.0001    2.2215 v _35479_/D (DFF_X1)
+             2.2215   data arrival time
+
+  10.0000   10.0000   clock core_clk (rise edge)
+   0.0000   10.0000   clock source latency
+   0.0000   10.0000 ^ clk (in)
+   0.0685   10.0685 ^ clkbuf_0_clk/Z (CLKBUF_X3)
+   0.0587   10.1272 ^ clkbuf_3_1_0_clk/Z (CLKBUF_X3)
+   0.0577   10.1850 ^ clkbuf_5_4__f_clk/Z (CLKBUF_X3)
+   0.0442   10.2291 ^ clkbuf_leaf_248_clk/Z (CLKBUF_X3)
+   0.0005   10.2296 ^ _35479_/CK (DFF_X1)
+  -0.2000   10.0296   clock uncertainty
+   0.0000   10.0296   clock reconvergence pessimism
+  -0.0357    9.9940   library setup time
+             9.9940   data required time
+-------------------------------------------------------------
+             9.9940   data required time
+            -2.2215   data arrival time
+-------------------------------------------------------------
+             7.7724   slack (MET)
+
+
+Startpoint: reset (input port clocked by core_clk)
+Endpoint: _35478_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.0000    0.0000   clock network delay (propagated)
+   1.0000    1.0000 v input external delay
+   0.0000    1.0000 v reset (in)
+   0.0642    1.0642 v hold12650/Z (CLKBUF_X1)
+   0.0402    1.1044 v hold9016/Z (CLKBUF_X1)
+   0.1070    1.2114 v hold455/Z (CLKBUF_X1)
+   0.0744    1.2858 v fanout451/Z (BUF_X2)
+   0.0830    1.3688 ^ _25655_/ZN (NOR3_X4)
+   0.0535    1.4223 ^ wire153/Z (BUF_X4)
+   0.1046    1.5269 ^ _25666_/ZN (AND2_X1)
+   0.1380    1.6649 ^ fanout77/Z (BUF_X2)
+   0.1288    1.7937 ^ fanout73/Z (BUF_X1)
+   0.0530    1.8467 ^ max_cap74/Z (BUF_X4)
+   0.0520    1.8987 ^ fanout71/Z (BUF_X2)
+   0.0728    1.9715 ^ max_cap72/Z (BUF_X4)
+   0.0771    2.0486 v _19080_/Z (MUX2_X1)
+   0.0295    2.0782 v hold11050/Z (CLKBUF_X1)
+   0.0282    2.1064 v hold5229/Z (CLKBUF_X1)
+   0.0275    2.1339 v hold11051/Z (CLKBUF_X1)
+   0.0261    2.1600 v hold567/Z (CLKBUF_X1)
+   0.0262    2.1862 v hold11052/Z (CLKBUF_X1)
+   0.0290    2.2151 v hold5230/Z (CLKBUF_X1)
+   0.0001    2.2152 v _35478_/D (DFF_X1)
+             2.2152   data arrival time
+
+  10.0000   10.0000   clock core_clk (rise edge)
+   0.0000   10.0000   clock source latency
+   0.0000   10.0000 ^ clk (in)
+   0.0685   10.0685 ^ clkbuf_0_clk/Z (CLKBUF_X3)
+   0.0587   10.1272 ^ clkbuf_3_1_0_clk/Z (CLKBUF_X3)
+   0.0577   10.1850 ^ clkbuf_5_4__f_clk/Z (CLKBUF_X3)
+   0.0464   10.2314 ^ clkbuf_leaf_250_clk/Z (CLKBUF_X3)
+   0.0002   10.2316 ^ _35478_/CK (DFF_X1)
+  -0.2000   10.0316   clock uncertainty
+   0.0000   10.0316   clock reconvergence pessimism
+  -0.0354    9.9962   library setup time
+             9.9962   data required time
+-------------------------------------------------------------
+             9.9962   data required time
+            -2.2152   data arrival time
+-------------------------------------------------------------
+             7.7810   slack (MET)
+
+
+Startpoint: reset (input port clocked by core_clk)
+Endpoint: _35463_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.0000    0.0000   clock network delay (propagated)
+   1.0000    1.0000 v input external delay
+   0.0000    1.0000 v reset (in)
+   0.0642    1.0642 v hold12650/Z (CLKBUF_X1)
+   0.0402    1.1044 v hold9016/Z (CLKBUF_X1)
+   0.1070    1.2114 v hold455/Z (CLKBUF_X1)
+   0.0744    1.2858 v fanout451/Z (BUF_X2)
+   0.0830    1.3688 ^ _25655_/ZN (NOR3_X4)
+   0.0535    1.4223 ^ wire153/Z (BUF_X4)
+   0.1046    1.5269 ^ _25666_/ZN (AND2_X1)
+   0.1380    1.6649 ^ fanout77/Z (BUF_X2)
+   0.1288    1.7937 ^ fanout73/Z (BUF_X1)
+   0.0530    1.8467 ^ max_cap74/Z (BUF_X4)
+   0.0520    1.8987 ^ fanout71/Z (BUF_X2)
+   0.0728    1.9715 ^ max_cap72/Z (BUF_X4)
+   0.0796    2.0512 v _19061_/Z (MUX2_X1)
+   0.0277    2.0788 v hold11187/Z (CLKBUF_X1)
+   0.0250    2.1039 v hold5357/Z (CLKBUF_X1)
+   0.0253    2.1291 v hold11188/Z (CLKBUF_X1)
+   0.0259    2.1550 v hold585/Z (CLKBUF_X1)
+   0.0276    2.1826 v hold11189/Z (CLKBUF_X1)
+   0.0312    2.2138 v hold5358/Z (CLKBUF_X1)
+   0.0001    2.2140 v _35463_/D (DFF_X1)
+             2.2140   data arrival time
+
+  10.0000   10.0000   clock core_clk (rise edge)
+   0.0000   10.0000   clock source latency
+   0.0000   10.0000 ^ clk (in)
+   0.0685   10.0685 ^ clkbuf_0_clk/Z (CLKBUF_X3)
+   0.0587   10.1272 ^ clkbuf_3_1_0_clk/Z (CLKBUF_X3)
+   0.0577   10.1850 ^ clkbuf_5_4__f_clk/Z (CLKBUF_X3)
+   0.0459   10.2309 ^ clkbuf_leaf_251_clk/Z (CLKBUF_X3)
+   0.0009   10.2318 ^ _35463_/CK (DFF_X1)
+  -0.2000   10.0318   clock uncertainty
+   0.0000   10.0318   clock reconvergence pessimism
+  -0.0360    9.9958   library setup time
+             9.9958   data required time
+-------------------------------------------------------------
+             9.9958   data required time
+            -2.2140   data arrival time
+-------------------------------------------------------------
+             7.7818   slack (MET)
+
+

@@ -1,0 +1,34 @@
+VERSION 5.8 ;
+DIVIDERCHAR "/" ;
+BUSBITCHARS "[]" ;
+DESIGN secure_uart_telemetry_tx ;
+UNITS DISTANCE MICRONS 2000 ;
+NETS 1 ;
+    - clk ( PIN clk ) ( clkbuf_0_clk A ) + USE CLOCK + NONDEFAULTRULE CTS_NDR_0
+      + ROUTED metal5 ( 333390 227500 ) ( 355230 * )
+      NEW metal5 ( 355230 227500 ) via5_0
+      NEW metal6 ( 355230 227500 ) ( 408990 * )
+      NEW metal5 ( 408990 227500 ) via5_0
+      NEW metal5 ( 408990 227500 ) ( 410400 * )
+      NEW metal5 ( 410400 226380 ) ( * 227500 )
+      NEW metal5 ( 410400 226380 ) ( 467230 * )
+      NEW metal5 ( 467230 226380 ) via5_0
+      NEW metal6 ( 467230 226380 ) ( 490200 * )
+      NEW metal6 ( 490200 226380 ) ( * 227500 )
+      NEW metal6 ( 490200 227500 ) ( 515390 * )
+      NEW metal5 ( 515390 227500 ) via5_0
+      NEW metal5 ( 515390 227500 ) ( 530100 * )
+      NEW metal5 ( 530100 226380 ) ( * 227500 )
+      NEW metal5 ( 530100 226380 ) ( 574750 * )
+      NEW metal5 ( 574750 226380 ) via5_0
+      NEW metal6 ( 574750 226380 ) ( 602750 * )
+      NEW metal5 ( 602750 226380 ) via5_0
+      NEW metal5 ( 602750 226380 ) ( 604590 * 0 )
+      NEW metal3 ( 333190 270060 ) ( 333390 * )
+      NEW metal4 ( 333390 227500 ) ( * 270060 )
+      NEW metal4 ( 333390 227500 ) via4_0
+      NEW metal1 TAPER ( 333190 270060 ) via1_4
+      NEW metal2 TAPER ( 333190 270060 ) via2_5
+      NEW metal3 ( 333390 270060 ) via3_2 ;
+END NETS
+END DESIGN

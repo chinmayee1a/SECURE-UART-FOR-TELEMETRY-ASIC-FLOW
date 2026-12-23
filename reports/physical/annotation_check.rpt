@@ -1,0 +1,6 @@
+Loaded DEF nets matching SPEF D_NET records  31799 / 31799
+Single-pin nets with unused outputs         1769
+Unwired clock-tree dummy cell outputs       222
+Unannotated drivers classified              1991 / 1991
+Partially unannotated drivers               0
+No loaded signal or clock net missing from the extracted SPEF.

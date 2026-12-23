@@ -1,0 +1,8 @@
+read_verilog -sv design.sv
+synth -top secure_uart_telemetry_tx -flatten -nofsm -noabc
+dffunmap
+dfflibmap -liberty NangateOpenCellLibrary_typical.lib
+abc -liberty NangateOpenCellLibrary_typical.lib
+clean -purge
+stat -liberty NangateOpenCellLibrary_typical.lib
+write_verilog -noattr -noexpr -nodec -simple-lhs telemetry_mapped.v

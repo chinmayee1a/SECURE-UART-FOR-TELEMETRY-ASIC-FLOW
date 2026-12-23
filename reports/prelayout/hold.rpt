@@ -1,0 +1,170 @@
+Startpoint: _35219_ (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: _35789_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ _35219_/CK (DFF_X1)
+   0.0833    0.0833 v _35219_/Q (DFF_X1)
+   0.0239    0.1072 ^ _23146_/Z (XOR2_X1)
+   0.0238    0.1310 ^ hold_buf_1626/Z (BUF_X1)
+   0.0197    0.1507 ^ hold_buf_3429/Z (BUF_X1)
+   0.0196    0.1703 ^ hold_buf_5171/Z (BUF_X1)
+   0.0196    0.1899 ^ hold_buf_6746/Z (BUF_X1)
+   0.0201    0.2100 ^ hold_buf_8033/Z (BUF_X1)
+   0.0000    0.2100 ^ _35789_/D (DFF_X1)
+             0.2100   data arrival time
+
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.2000    0.2000   clock uncertainty
+   0.0000    0.2000   clock reconvergence pessimism
+             0.2000 ^ _35789_/CK (DFF_X1)
+   0.0050    0.2050   library hold time
+             0.2050   data required time
+-------------------------------------------------------------
+             0.2050   data required time
+            -0.2100   data arrival time
+-------------------------------------------------------------
+             0.0050   slack (MET)
+
+
+Startpoint: _35220_ (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: _35790_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ _35220_/CK (DFF_X1)
+   0.0833    0.0833 v _35220_/Q (DFF_X1)
+   0.0239    0.1072 ^ _23147_/Z (XOR2_X1)
+   0.0238    0.1310 ^ hold_buf_1627/Z (BUF_X1)
+   0.0197    0.1507 ^ hold_buf_3430/Z (BUF_X1)
+   0.0196    0.1703 ^ hold_buf_5172/Z (BUF_X1)
+   0.0196    0.1899 ^ hold_buf_6747/Z (BUF_X1)
+   0.0201    0.2100 ^ hold_buf_8034/Z (BUF_X1)
+   0.0000    0.2100 ^ _35790_/D (DFF_X1)
+             0.2100   data arrival time
+
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.2000    0.2000   clock uncertainty
+   0.0000    0.2000   clock reconvergence pessimism
+             0.2000 ^ _35790_/CK (DFF_X1)
+   0.0050    0.2050   library hold time
+             0.2050   data required time
+-------------------------------------------------------------
+             0.2050   data required time
+            -0.2100   data arrival time
+-------------------------------------------------------------
+             0.0050   slack (MET)
+
+
+Startpoint: _35221_ (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: _35791_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ _35221_/CK (DFF_X1)
+   0.0833    0.0833 v _35221_/Q (DFF_X1)
+   0.0239    0.1072 ^ _23148_/Z (XOR2_X1)
+   0.0238    0.1310 ^ hold_buf_1628/Z (BUF_X1)
+   0.0197    0.1507 ^ hold_buf_3431/Z (BUF_X1)
+   0.0196    0.1703 ^ hold_buf_5173/Z (BUF_X1)
+   0.0196    0.1899 ^ hold_buf_6748/Z (BUF_X1)
+   0.0201    0.2100 ^ hold_buf_8035/Z (BUF_X1)
+   0.0000    0.2100 ^ _35791_/D (DFF_X1)
+             0.2100   data arrival time
+
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.2000    0.2000   clock uncertainty
+   0.0000    0.2000   clock reconvergence pessimism
+             0.2000 ^ _35791_/CK (DFF_X1)
+   0.0050    0.2050   library hold time
+             0.2050   data required time
+-------------------------------------------------------------
+             0.2050   data required time
+            -0.2100   data arrival time
+-------------------------------------------------------------
+             0.0050   slack (MET)
+
+
+Startpoint: _35222_ (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: _35792_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ _35222_/CK (DFF_X1)
+   0.0833    0.0833 v _35222_/Q (DFF_X1)
+   0.0239    0.1072 ^ _23149_/Z (XOR2_X1)
+   0.0238    0.1310 ^ hold_buf_1629/Z (BUF_X1)
+   0.0197    0.1507 ^ hold_buf_3432/Z (BUF_X1)
+   0.0196    0.1703 ^ hold_buf_5174/Z (BUF_X1)
+   0.0196    0.1899 ^ hold_buf_6749/Z (BUF_X1)
+   0.0201    0.2100 ^ hold_buf_8036/Z (BUF_X1)
+   0.0000    0.2100 ^ _35792_/D (DFF_X1)
+             0.2100   data arrival time
+
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.2000    0.2000   clock uncertainty
+   0.0000    0.2000   clock reconvergence pessimism
+             0.2000 ^ _35792_/CK (DFF_X1)
+   0.0050    0.2050   library hold time
+             0.2050   data required time
+-------------------------------------------------------------
+             0.2050   data required time
+            -0.2100   data arrival time
+-------------------------------------------------------------
+             0.0050   slack (MET)
+
+
+Startpoint: _35223_ (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: _35793_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ _35223_/CK (DFF_X1)
+   0.0833    0.0833 v _35223_/Q (DFF_X1)
+   0.0239    0.1072 ^ _23150_/Z (XOR2_X1)
+   0.0238    0.1310 ^ hold_buf_1630/Z (BUF_X1)
+   0.0197    0.1507 ^ hold_buf_3433/Z (BUF_X1)
+   0.0196    0.1703 ^ hold_buf_5175/Z (BUF_X1)
+   0.0196    0.1899 ^ hold_buf_6750/Z (BUF_X1)
+   0.0201    0.2100 ^ hold_buf_8037/Z (BUF_X1)
+   0.0000    0.2100 ^ _35793_/D (DFF_X1)
+             0.2100   data arrival time
+
+   0.0000    0.0000   clock core_clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.2000    0.2000   clock uncertainty
+   0.0000    0.2000   clock reconvergence pessimism
+             0.2000 ^ _35793_/CK (DFF_X1)
+   0.0050    0.2050   library hold time
+             0.2050   data required time
+-------------------------------------------------------------
+             0.2050   data required time
+            -0.2100   data arrival time
+-------------------------------------------------------------
+             0.0050   slack (MET)
+
+

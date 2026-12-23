@@ -1,0 +1,9 @@
+PASS reset during encryption
+PASS reset during UART start bit
+PASS frame 1 matched all 79 bytes
+PASS frame 2 matched all 79 bytes
+BOUNDARY PASS accepted=4 aborted=2 completed=2 stalled_cycles=686119 bytes=158
+- dv/tb_boundary.sv:142: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.54
+- Verilator: $finish at 14ms; walltime 4.344 s; speed 3.160 ms/s
+- Verilator: cpu 4.333 s on 1 threads; allocated 2 MB

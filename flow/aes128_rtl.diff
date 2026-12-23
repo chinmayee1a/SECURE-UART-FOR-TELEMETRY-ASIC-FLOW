@@ -1,0 +1,168 @@
+--- a/rtl/aes128.sv
++++ b/rtl/aes128.sv
+@@ -1,39 +1,4 @@
+-//==============================================================
+-// AES-128 Encryption RTL  --  iterative (one round per clock)
+-//==============================================================
+-// AES-128 uses:
+-//   - 128-bit plaintext
+-//   - 128-bit key
+-//   - 10 encryption rounds
+-//
+-// Round structure:
+-//   Initial : AddRoundKey
+-//   Rounds 1-9 : SubBytes -> ShiftRows -> MixColumns -> AddRoundKey
+-//   Round 10  : SubBytes -> ShiftRows -> AddRoundKey
+-//
+-// Architecture (changed from the earlier fully combinational version):
+-//   The earlier version unrolled all 10 rounds and their key expansion into
+-//   one combinational cloud between two registers. Synthesis at 100 MHz
+-//   failed by -2.6 ns and each instance cost ~2.5M area units.
+-//
+-//   This version builds ONE round of hardware and reuses it 10 times:
+-//     cycle 0 (start)  : state <= plaintext ^ key, round_key <= key
+-//     cycles 1..10     : state <= Round(state, NextKey(round_key))
+-//                        round_key <= NextKey(round_key)
+-//     after round 10   : state holds the ciphertext, ready pulses for one cycle
+-//
+-//   The round key is generated on the fly, so no 11-entry key table is needed.
+-//   Register-to-register logic depth is one round plus one key-schedule step.
+-//
+-// Interface (same ports as before):
+-//   start      : one-cycle pulse; accepted only when the core is idle
+-//   ready      : one-cycle pulse when ciphertext is valid (10 cycles after
+-//                start was accepted)
+-//   ciphertext : valid from the ready pulse until the next start
+-//                (it is the state register itself, not a separate copy)
+-//   plaintext / key are sampled on the start cycle only.
+-//==============================================================
+-
++// AES-128 with two stages per round. The result is valid on ready.
+ module aes128_encrypt (
+     input  logic         clk,
+     input  logic         reset,
+@@ -236,81 +201,61 @@
+     //==============================================================
+     // Datapath registers
+     //==============================================================
+-    logic [127:0] state_q;     // AES state between rounds
+-    logic [127:0] round_key_q; // round key used by the previous round
+-    logic [3:0]   round_q;     // round being computed this cycle (1..10)
+-    logic         busy_q;
+-
+-    //==============================================================
+-    // One round of combinational logic (reused 10 times)
+-    // These are plain wires, so they can be probed in waveforms:
+-    // each cycle they show the current round's intermediate values.
+-    //==============================================================
+-    logic [127:0] round_key_next;
+-    logic [127:0] subbytes_state;
+-    logic [127:0] shiftrows_state;
+-    logic [127:0] mixcolumns_state;
+-    logic [127:0] addkey_state;
+-
+-    always_comb begin
+-        round_key_next   = nextkey(round_key_q, round_q);
+-        subbytes_state   = subbytes(state_q);
+-        shiftrows_state  = shiftrows(subbytes_state);
+-        mixcolumns_state = mixcolumns(shiftrows_state);
+-        // IMPORTANT: the final (10th) round skips MixColumns.
+-        addkey_state     = ((round_q == LAST_ROUND) ? shiftrows_state
+-                                                    : mixcolumns_state)
+-                           ^ round_key_next;
++    typedef enum logic [1:0] {IDLE, ROUND_PREP, ROUND_COMMIT} aes_phase_t;
++    aes_phase_t phase;
++
++    logic [127:0] state_q, round_key_q;
++    logic [3:0] round_q;
++    logic [127:0] shifted_q, next_key_q;
++    logic final_round_q;
++    logic [127:0] mixed_stage;
++
++    // These pipeline registers are sampled only in ROUND_COMMIT. Avoid a
++    // wide clock-enable mux on the stage between the two halves of the round.
++    always_ff @(posedge clk) begin
++        shifted_q <= shiftrows(subbytes(state_q));
++        next_key_q <= nextkey(round_key_q, round_q);
++        final_round_q <= (round_q == LAST_ROUND);
+     end
+ 
+-    //==============================================================
+-    // Datapath registers: no reset. Their contents are only used after
+-    // a start, and the control flags below decide when they are valid.
+-    // (Saves a reset mux on 256 flops.)
+-    //==============================================================
++    assign mixed_stage = mixcolumns(shifted_q);
++    assign ciphertext = state_q;
++
+     always_ff @(posedge clk) begin
+-        if (!busy_q) begin
+-            if (start) begin
+-                state_q     <= plaintext ^ key;   // initial AddRoundKey
+-                round_key_q <= key;
+-            end
+-        end
+-        else begin
+-            state_q     <= addkey_state;
+-            round_key_q <= round_key_next;
++        if (phase == IDLE && start) begin
++            state_q <= plaintext ^ key;
++            round_key_q <= key;
++        end else if (phase == ROUND_COMMIT) begin
++            state_q <= (final_round_q ? shifted_q : mixed_stage) ^ next_key_q;
++            round_key_q <= next_key_q;
+         end
+     end
+ 
+-    // The state register holds the result after round 10 until the next
+-    // start, so no separate 128-bit ciphertext register is needed.
+-    assign ciphertext = state_q;
+-
+-    //==============================================================
+-    // Control: start -> 10 rounds -> ready pulse (these flops are reset)
+-    //==============================================================
+     always_ff @(posedge clk) begin
+         if (reset) begin
++            phase <= IDLE;
+             round_q <= 4'd0;
+-            busy_q  <= 1'b0;
+-            ready   <= 1'b0;
+-        end
+-        else begin
+             ready <= 1'b0;
+-            if (!busy_q) begin
+-                if (start) begin
++        end else begin
++            ready <= 1'b0;
++            case (phase)
++                IDLE: if (start) begin
+                     round_q <= 4'd1;
+-                    busy_q  <= 1'b1;
++                    phase <= ROUND_PREP;
+                 end
+-            end
+-            else if (round_q == LAST_ROUND) begin
+-                ready   <= 1'b1;
+-                busy_q  <= 1'b0;
+-                round_q <= 4'd0;
+-            end
+-            else begin
+-                round_q <= round_q + 4'd1;
+-            end
++                ROUND_PREP: phase <= ROUND_COMMIT;
++                ROUND_COMMIT: begin
++                    if (final_round_q) begin
++                        round_q <= 4'd0;
++                        ready <= 1'b1;
++                        phase <= IDLE;
++                    end else begin
++                        round_q <= round_q + 4'd1;
++                        phase <= ROUND_PREP;
++                    end
++                end
++                default: phase <= IDLE;
++            endcase
+         end
+     end
+-
+ endmodule
