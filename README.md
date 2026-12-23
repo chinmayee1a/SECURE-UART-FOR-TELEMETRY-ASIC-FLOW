@@ -4,7 +4,7 @@
 
 A temperature sensor reports a signed reading, timestamp, sequence number and status to a host. The transmitter captures one sample, encrypts the payload, authenticates the sensor metadata and sends a 79-byte UART frame at 115,200 baud. The host checks the CRC and authentication tag before releasing the reading.
 
-[Project brief](Secure_UART_Final.pdf) · [Run the demo](docs/demo.md) · [Wire format](docs/interface.md) · [Verification plan](docs/verification.md) · [Reproduce the flow](docs/reproduce.md)
+[Project brief](Secure_UART_Final.pdf) · [Open in Colab](https://colab.research.google.com/github/chinmayee1a/SECURE-UART-FOR-TELEMETRY-ASIC-FLOW/blob/main/Secure_UART_ASIC.ipynb) · [Run the demo](docs/demo.md) · [Wire format](docs/interface.md) · [Verification plan](docs/verification.md) · [Reproduce the flow](docs/reproduce.md)
 
 <p align="center">
   <img src="artifacts/layout.png" alt="Routed metal layers of the temperature telemetry transmitter in KLayout" width="465">
@@ -71,6 +71,19 @@ The [RTL](rtl/telemetry_100mhz.sv) implements the transmitter. The SystemVerilog
 **Hold repair.** The earliest `packet_done` transition arrived 159 ps too early in the initial mapping. The pre-layout experiment added 8,154 buffers. A separate physical run started from the original mapping, built the clock tree and inserted 12,486 hold buffers. Cell area increased by about 34.8% during physical repair. See the [timing analysis](docs/timing.md) for the path calculations and tradeoffs.
 
 **Clock antenna repair.** KLayout caught a metal-5 antenna ratio of 466.40 against a limit of 300. Moving three clock-wire sections to metal 6 reduced the ratios to 245.45 on metal 5 and 223.80 on metal 6. The revised design passed the repeated gate simulation, extraction, STA and layout checks. See the [before-and-after evidence](docs/postroute.md) and [geometry report](reports/physical/clock_geometry.rpt).
+
+## Final implementation files
+
+These files come from the same post-repair run as the timing and layout reports. The GDS includes the corrected clock route. Download and decompress the layout, then open `telemetry.gds` in KLayout and select `secure_uart_telemetry_tx`.
+
+| File | Use |
+|---|---|
+| [GDSII](artifacts/telemetry.gds.gz) | Inspect the final 302.365 µm square layout |
+| [DEF](artifacts/filled.def.gz) | Review placement, fillers and routed interconnect |
+| [SPEF](artifacts/routed.spef.gz) | Inspect the extracted resistances and capacitances |
+| [Gate netlist](artifacts/routed.v.gz) | Follow the paths from the timing reports back to cell instances |
+
+Run `sha256sum -c artifacts/SHA256SUMS` from the repository root to check the four compressed files.
 
 ## Rebuild and scope
 
